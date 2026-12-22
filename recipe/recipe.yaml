@@ -1,0 +1,46 @@
+schema_version: 1
+
+context:
+  version: "0.11.1"
+
+package:
+  name: spark-testing-base
+  version: ${{ version }}
+
+source:
+  url: https://pypi.org/packages/source/s/spark-testing-base/spark-testing-base-${{ version }}.tar.gz
+  sha256: dba7fa70aef8eae364b563d5eea626e9e97af37cdaf11c9b465aaa291e9611b7
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - setuptools
+    - pip
+  run:
+    - python >=${{ python_min }}
+    - findspark
+    - pytest
+
+tests:
+  - script: python -c "import sparktestingbase, sparktestingbase.test"
+    requirements:
+      run:
+        - pyspark
+        - python ${{ python_min }}.*
+
+about:
+  homepage: https://github.com/holdenk/spark-testing-base
+  repository: https://github.com/holdenk/spark-testing-base
+  license: Apache-2.0
+  license_file: LICENSE.txt
+  summary: Spark testing for Python
+  description: Base classes to use when writing tests with Spark
+
+extra:
+  recipe-maintainers:
+    - dbast
